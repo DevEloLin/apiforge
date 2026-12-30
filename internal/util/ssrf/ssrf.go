@@ -7,12 +7,29 @@ import (
 	"fmt"
 	"net"
 	"net/url"
+	"os"
 	"strings"
 )
 
+// allowPrivateUpstream reports whether ALLOW_PRIVATE_UPSTREAM opts out of this
+// check entirely — an operator-acknowledged self-hosted upstream (e.g. a local
+// Ollama, or a peer on a private/Tailscale network).
+func allowPrivateUpstream() bool {
+	switch strings.ToLower(os.Getenv("ALLOW_PRIVATE_UPSTREAM")) {
+	case "1", "true", "yes":
+		return true
+	default:
+		return false
+	}
+}
+
 // AssertPublicURL returns an error if raw is not an https?://public-host URL.
-// label is used in the error message for diagnostics.
+// label is used in the error message for diagnostics. Set ALLOW_PRIVATE_UPSTREAM=1
+// (env) to bypass this check entirely.
 func AssertPublicURL(raw, label string) error {
+	if allowPrivateUpstream() {
+		return nil
+	}
 	u, err := url.Parse(raw)
 	if err != nil {
 		return fmt.Errorf("%s: invalid URL %q: %w", label, raw, err)

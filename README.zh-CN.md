@@ -279,7 +279,7 @@ curl http://127.0.0.1:8899/v1/chat/completions \
 ## 安全设计
 
 - **fail-closed**：无 `API_KEYS` 且绑定非回环时拒绝启动（除非显式 `ALLOW_UNAUTHENTICATED=1`）。
-- **SSRF 防护**：所有自定义 baseURL 拒绝回环 / 内网 / 链路本地地址。
+- **SSRF 防护**：所有自定义 baseURL 拒绝回环 / 内网 / 链路本地地址。上游在内网（如本机 Ollama、Tailscale 对端）时，可用 `ALLOW_PRIVATE_UPSTREAM=1` 显式关闭该检查，默认关闭。
 - **凭据脱敏**：日志与 `/health` 诊断中屏蔽 token 与绝对路径。
 - **出站拟真**：绝不转发入站头（客户端 UA/密钥），只发各 CLI 的真实指纹头。
 - **keyFile 防穿越**：自定义 `keyFile` 必须在允许根目录内。
