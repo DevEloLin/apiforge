@@ -236,7 +236,7 @@ Per-request headers: `x-apiforge-account: codex#2` (pin) and `x-apiforge-session
 
 - **Fail-closed:** refuses to start with no `API_KEYS` on a non-loopback bind (unless
   `ALLOW_UNAUTHENTICATED=1`).
-- **SSRF guard** on all custom base URLs (rejects loopback / private / link-local).
+- **SSRF guard** on all custom base URLs (rejects loopback / private / link-local). Self-hosted upstreams on a private network (e.g. a local Ollama) can opt out explicitly with `ALLOW_PRIVATE_UPSTREAM=1`; it is off by default.
 - **Secret & path redaction** in logs and `/health`.
 - **Outbound spoofing:** never forwards inbound headers; sends only each CLI's genuine
   fingerprint headers.
